@@ -1,0 +1,13 @@
+# Cloudflare Pages custom headers.
+# Cloudflare merges Cache-Control from every matching rule, so keep these patterns non-overlapping.
+
+# Astro build assets: filenames contain a content hash, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pagefind index chunks: filenames contain a content hash.
+# (pagefind.js, pagefind-entry.json and wasm are NOT hashed, so they are left on the default cache policy.)
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
